@@ -2,6 +2,8 @@
 
 App Android que estima as calorias de um prato de comida a partir de uma foto, usando IA de visão (Google Gemini).
 
+![Build APK](https://github.com/hvsa20/PlacaCheck1/actions/workflows/build.yml/badge.svg)
+
 ## Como usar
 1. Abra o app e toque em "Chave da API (Gemini)" para colar sua chave do Google AI Studio (https://aistudio.google.com/apikey).
 2. Tire uma foto do prato ou escolha uma da galeria.
