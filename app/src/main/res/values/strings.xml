@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CalorIA</string>
+    <string name="titulo">Calorias pela foto 🍽️</string>
+    <string name="peso_hint">Peso do prato em gramas (opcional)</string>
+    <string name="btn_camera">📷 Tirar foto</string>
+    <string name="btn_galeria">🖼️ Galeria</string>
+    <string name="btn_analisar">Analisar calorias</string>
+    <string name="btn_settings">🔑 Chave da API (Gemini)</string>
+    <string name="sem_foto">Nenhuma foto selecionada</string>
+    <string name="aguardando">Analisando a foto…</string>
+    <string name="erro_analise">Não foi possível analisar a foto:</string>
+    <string name="dialog_titulo">Chave da API do Gemini</string>
+    <string name="dialog_msg">Cole sua chave do Google AI Studio (aistudio.google.com/apikey). Ela fica salva apenas neste aparelho.</string>
+</resources>

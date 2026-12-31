@@ -1,0 +1,49 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Gerar keystore de assinatura
+        run: |
+          keytool -genkeypair -v \
+            -keystore caloria.jks \
+            -alias caloria \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass caloria12345 -keypass caloria12345 \
+            -dname "CN=CalorIA, OU=Dev, O=hvsa20, L=SaoPaulo, ST=SP, C=BR"
+
+      - name: Compilar APK de release assinado
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/caloria.jks
+          KEYSTORE_PASSWORD: caloria12345
+          KEY_ALIAS: caloria
+          KEY_PASSWORD: caloria12345
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Publicar APK no Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: CalorIA v1.0.${{ github.run_number }}
+          body: 'APK de release assinado, gerado automaticamente pelo GitHub Actions.'
+          files: app/build/outputs/apk/release/app-release.apk
